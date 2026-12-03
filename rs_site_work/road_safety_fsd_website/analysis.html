@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <title>
+   Analysis | Road Safety Analytics
+  </title>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta content="#102c41" name="theme-color"/>
+  <meta content="Road Safety Analytics integrated DBMS and EDA project." name="description"/>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+  <!-- Tailwind CSS utility framework (CDN for this classroom project). -->
+  <script src="https://cdn.tailwindcss.com">
+  </script>
+  <link href="styles.css" rel="stylesheet"/>
+  <script defer="" src="script.js">
+  </script>
+ </head>
+ <body>
+  <header>
+   <nav class="wrap nav">
+    <a class="brand" href="index.html">
+     <span class="logo">
+      RS
+     </span>
+     <span>
+      Road
+      <span class="aqua">
+       Safety
+      </span>
+      <small>
+       ANALYTICS PROJECT
+      </small>
+     </span>
+    </a>
+    <button aria-controls="primary-navigation" aria-expanded="false" aria-label="Toggle navigation" class="hamb" type="button">
+     ☰
+    </button>
+    <div class="navlinks" id="primary-navigation">
+     <a href="index.html">
+      Home
+     </a>
+     <a href="database.html">
+      Database
+     </a>
+     <a href="analysis.html">
+      Analysis
+     </a>
+     <a href="about.html">
+      Team
+     </a>
+    </div>
+    <div class="navright">
+     <button aria-label="Toggle dark mode" aria-pressed="false" class="theme" type="button">
+      ◐
+     </button>
+     <a class="navbutton" href="database.html">
+      Explore project &nearrow;
+     </a>
+    </div>
+   </nav>
+  </header>
+  <main>
+   <section class="pagehero">
+    <div class="wrap pageherogrid">
+     <div>
+      <div class="eyebrow">
+       EXPLORATORY DATA ANALYSIS
+      </div>
+      <h1>
+       Patterns behind
+       <br/>
+       <em>
+        the numbers.
+       </em>
+      </h1>
+      <p>
+       Five complementary datasets explore Indian road accidents from 2001 to 2023 across states, causes, road types, time slots and vehicle categories.
+      </p>
+     </div>
+     <div class="pagebadge">
+      EDA
+      <br/>
+      <small>
+       02
+      </small>
+     </div>
+    </div>
+   </section>
+   <section class="wrap section">
+    <div class="sectionhead">
+     <div>
+      <div class="eyebrow">
+       DATASET DESCRIPTION
+      </div>
+      <h2>
+       Five views of road safety
+      </h2>
+     </div>
+     <p>
+      The EDA report uses aggregated datasets from Kaggle. They represent different dimensions and should not be combined into one overall total.
+     </p>
+    </div>
+    <div class="source">
+     <b>
+      DATASET SOURCE
+     </b>
+     <p>
+      India Road Accident Analysis (2001&ndash;2023), Kaggle &middot; Nishant Diwate
+     </p>
+     <a href="https://www.kaggle.com/datasets/nishantdiwate/india-road-accident-analysis-2001-2023" rel="noopener" target="_blank">
+      Open dataset source &nearrow;
+     </a>
+    </div>
+    <div class="datasetgrid">
+     <div>
+      <small>
+       STATE-WISE
+      </small>
+      <b>
+       575
+      </b>
+      <span>
+       rows &middot; 7 columns
+      </span>
+     </div>
+     <div>
+      <small>
+       CAUSE-WISE
+      </small>
+      <b>
+       253
+      </b>
+      <span>
+       rows &middot; 6 columns
+      </span>
+     </div>
+     <div>
+      <small>
+       ROAD-TYPE-WISE
+      </small>
+      <b>
+       92
+      </b>
+      <span>
+       rows &middot; 4 columns
+      </span>
+     </div>
+     <div>
+      <small>
+       TIME-WISE
+      </small>
+      <b>
+       184
+      </b>
+      <span>
+       rows &middot; 4 columns
+      </span>
+     </div>
+     <div>
+      <small>
+       VEHICLE-WISE
+      </small>
+      <b>
+       207
+      </b>
+      <span>
+       rows &middot; 5 columns
+      </span>
+     </div>
+    </div>
+    <div class="warning">
+     <b>
+      Important dataset distinction
+     </b>
+     <p>
+      The DBMS page separately presents the 117,536-row accident-level CSV used for MySQL. The EDA charts below come from the five aggregated India datasets described in the EDA report. These are different datasets and are intentionally kept separate.
+     </p>
+    </div>
+   </section>
+   <section class="soft">
+    <div class="wrap section">
+     <div class="sectionhead">
+      <div>
+       <div class="eyebrow">
+        VISUAL EXPLORATION
+       </div>
+       <h2>
+        What the charts reveal
+       </h2>
+      </div>
+      <p>
+       Original charts from the EDA report, each paired with its main observation. Select a chart to view it larger.
+      </p>
+     </div>
+     <div class="chartgrid">
+      <article class="chart">
+       <div class="chartimg">
+        <img alt="Top states by reported road accidents chart" loading="lazy" src="assets/top-states.png"/>
+        <b>
+         01
+        </b>
+       </div>
+       <div class="chartbody">
+        <h3>
+         Top states by reported road accidents
+        </h3>
+        <p>
+         <strong>
+          Insight &mdash;
+         </strong>
+         Tamil Nadu recorded the highest summed state-wise accident count (2,470,294).
+        </p>
+       </div>
+      </article>
+      <article class="chart">
+       <div class="chartimg">
+        <img alt="Reported road accidents by cause chart" loading="lazy" src="assets/reported-causes.png"/>
+        <b>
+         02
+        </b>
+       </div>
+       <div class="chartbody">
+        <h3>
+         Reported road accidents by cause
+        </h3>
+        <p>
+         <strong>
+          Insight &mdash;
+         </strong>
+         Over Speeding was the largest reported cause category, with 17,359,897.
+        </p>
+       </div>
+      </article>
+      <article class="chart">
+       <div class="chartimg">
+        <img alt="Reported road accidents by road type chart" loading="lazy" src="assets/road-types.png"/>
+        <b>
+         03
+        </b>
+       </div>
+       <div class="chartbody">
+        <h3>
+         Reported road accidents by road type
+        </h3>
+        <p>
+         <strong>
+          Insight &mdash;
+         </strong>
+         National Highways recorded the highest summed accident count (7,130,738).
+        </p>
+       </div>
+      </article>
+      <article class="chart">
+       <div class="chartimg">
+        <img alt="Reported road accidents by time slot chart" loading="lazy" src="assets/time-slots.png"/>
+        <b>
+         04
+        </b>
+       </div>
+       <div class="chartbody">
+        <h3>
+         Reported road accidents by time slot
+        </h3>
+        <p>
+         <strong>
+          Insight &mdash;
+         </strong>
+         The 21:00&ndash;24:00 time slot recorded the highest summed accident count (4,604,582).
+        </p>
+       </div>
+      </article>
+      <article class="chart">
+       <div class="chartimg">
+        <img alt="Accident involvement by vehicle category chart" loading="lazy" src="assets/vehicle-involvement.png"/>
+        <b>
+         05
+        </b>
+       </div>
+       <div class="chartbody">
+        <h3>
+         Accident involvement by vehicle category
+        </h3>
+        <p>
+         <strong>
+          Insight &mdash;
+         </strong>
+         Two Wheelers had the highest vehicle involvement count (8,735,614); involvement is not the same as accident count.
+        </p>
+       </div>
+      </article>
+      <article class="chart">
+       <div class="chartimg">
+        <img alt="Accident counts and death counts chart" loading="lazy" src="assets/accidents-deaths-correlation.png"/>
+        <b>
+         06
+        </b>
+       </div>
+       <div class="chartbody">
+        <h3>
+         Accident counts and death counts
+        </h3>
+        <p>
+         <strong>
+          Insight &mdash;
+         </strong>
+         Pearson correlation was r = 0.975, a strong positive association; correlation does not establish causation.
+        </p>
+       </div>
+      </article>
+      <article class="chart">
+       <div class="chartimg">
+        <img alt="Yearly reported accident trend chart" loading="lazy" src="assets/yearly-trend.png"/>
+        <b>
+         07
+        </b>
+       </div>
+       <div class="chartbody">
+        <h3>
+         Yearly reported accident trend
+        </h3>
+        <p>
+         <strong>
+          Insight &mdash;
+         </strong>
+         The chart compares reported totals over 2001&ndash;2023 and supports year-by-year pattern exploration.
+        </p>
+       </div>
+      </article>
+      <article class="chart">
+       <div class="chartimg">
+        <img alt="State-wise accident heatmap chart" loading="lazy" src="assets/state-heatmap.png"/>
+        <b>
+         08
+        </b>
+       </div>
+       <div class="chartbody">
+        <h3>
+         State-wise accident heatmap
+        </h3>
+        <p>
+         <strong>
+          Insight &mdash;
+         </strong>
+         The heatmap compares reported accident counts by state and year.
+        </p>
+       </div>
+      </article>
+     </div>
+    </div>
+   </section>
+   <section class="wrap section">
+    <div class="sectionhead">
+     <div>
+      <div class="eyebrow">
+       KEY FINDINGS
+      </div>
+      <h2>
+       Takeaways from the analysis
+      </h2>
+     </div>
+     <p>
+      These findings summarize the patterns reported by the EDA study for 2001&ndash;2023.
+     </p>
+    </div>
+    <div class="findgrid">
+     <div>
+      <small>
+       01
+      </small>
+      <b>
+       Tamil Nadu
+      </b>
+      <p>
+       Highest summed state-wise accident count: 2,470,294.
+      </p>
+     </div>
+     <div>
+      <small>
+       02
+      </small>
+      <b>
+       Over Speeding
+      </b>
+      <p>
+       Largest reported cause category: 17,359,897.
+      </p>
+     </div>
+     <div>
+      <small>
+       03
+      </small>
+      <b>
+       National Highways
+      </b>
+      <p>
+       Highest road-category accident count: 7,130,738.
+      </p>
+     </div>
+     <div>
+      <small>
+       04
+      </small>
+      <b>
+       21:00&ndash;24:00
+      </b>
+      <p>
+       Highest time-slot accident count: 4,604,582.
+      </p>
+     </div>
+     <div>
+      <small>
+       05
+      </small>
+      <b>
+       Two Wheelers
+      </b>
+      <p>
+       Highest vehicle involvement count: 8,735,614.
+      </p>
+     </div>
+     <div>
+      <small>
+       06
+      </small>
+      <b>
+       Strong association
+      </b>
+      <p>
+       Accident and death counts correlate at r = 0.975; this does not prove causation.
+      </p>
+     </div>
+    </div>
+    <div class="conclusion">
+     <div class="eyebrow">
+      CONCLUSION
+     </div>
+     <h2>
+      Data helps us see where attention is needed.
+     </h2>
+     <p>
+      The EDA highlights differences across locations, causes, road categories, time periods and vehicle groups. These findings can guide further investigation and awareness, while the DBMS design provides a structured way to store and query accident-level records.
+     </p>
+    </div>
+   </section>
+  </main>
+  <footer>
+   <div class="wrap foot">
+    <div>
+     <a class="brand" href="index.html">
+      <span class="logo">
+       RS
+      </span>
+      <span>
+       Road
+       <span class="aqua">
+        Safety
+       </span>
+       <small>
+        ANALYTICS PROJECT
+       </small>
+      </span>
+     </a>
+     <p>
+      Turning road-safety data into clear, useful insights.
+     </p>
+    </div>
+    <div class="footlinks">
+     <a href="index.html">
+      Home
+     </a>
+     <a href="database.html">
+      Database
+     </a>
+     <a href="analysis.html">
+      Analysis
+     </a>
+     <a href="about.html">
+      Team
+     </a>
+    </div>
+    <small>
+     MIT Vishwaprayag University &middot; Academic Year 2026&ndash;2027
+    </small>
+   </div>
+  </footer>
+ </body>
+</html>

@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <title>
+   Database | Road Safety Analytics
+  </title>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta content="#102c41" name="theme-color"/>
+  <meta content="Road Safety Analytics integrated DBMS and EDA project." name="description"/>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+  <!-- Tailwind CSS utility framework (CDN for this classroom project). -->
+  <script src="https://cdn.tailwindcss.com">
+  </script>
+  <link href="styles.css" rel="stylesheet"/>
+  <script defer="" src="script.js">
+  </script>
+ </head>
+ <body>
+  <header>
+   <nav class="wrap nav">
+    <a class="brand" href="index.html">
+     <span class="logo">
+      RS
+     </span>
+     <span>
+      Road
+      <span class="aqua">
+       Safety
+      </span>
+      <small>
+       ANALYTICS PROJECT
+      </small>
+     </span>
+    </a>
+    <button aria-controls="primary-navigation" aria-expanded="false" aria-label="Toggle navigation" class="hamb" type="button">
+     ☰
+    </button>
+    <div class="navlinks" id="primary-navigation">
+     <a href="index.html">
+      Home
+     </a>
+     <a href="database.html">
+      Database
+     </a>
+     <a href="analysis.html">
+      Analysis
+     </a>
+     <a href="about.html">
+      Team
+     </a>
+    </div>
+    <div class="navright">
+     <button aria-label="Toggle dark mode" aria-pressed="false" class="theme" type="button">
+      ◐
+     </button>
+     <a class="navbutton" href="database.html">
+      Explore project &nearrow;
+     </a>
+    </div>
+   </nav>
+  </header>
+  <main>
+   <section class="pagehero">
+    <div class="wrap pageherogrid">
+     <div>
+      <div class="eyebrow">
+       DBMS IMPLEMENTATION
+      </div>
+      <h1>
+       Database
+       <em>
+        design.
+       </em>
+      </h1>
+      <p>
+       Explore the relational model, keys, sample accident records and SQL queries used in the Road Safety Analytics project.
+      </p>
+     </div>
+     <div class="pagebadge">
+      DB
+      <br/>
+      <small>
+       01
+      </small>
+     </div>
+    </div>
+   </section>
+   <section class="wrap section">
+    <div class="sectionhead">
+     <div>
+      <div class="eyebrow">
+       ENTITY&ndash;RELATIONSHIP MODEL
+      </div>
+      <h2>
+       One fact table. Nine lookup tables.
+      </h2>
+     </div>
+     <p>
+      The central ACCIDENT entity stores each accident record. Lookup entities keep valid codes for severity, road class, road type and surrounding conditions.
+     </p>
+    </div>
+    <div class="diagram">
+     <img alt="Chen notation ER diagram showing ACCIDENT connected to SEVERITY_LOOKUP, ROAD_CLASS_LOOKUP (first and second road class), ROAD_TYPE_LOOKUP, LIGHT_LOOKUP, WEATHER_LOOKUP, SURFACE_LOOKUP, SPECIAL_COND_LOOKUP, HAZARD_LOOKUP and AREA_LOOKUP" src="assets/er-diagram.webp"/>
+     <small>
+      UPLOADED CHEN NOTATION DIAGRAM &middot; RECTANGLES = ENTITIES &middot; OVALS = ATTRIBUTES &middot; DIAMONDS = RELATIONSHIPS
+     </small>
+    </div>
+    <div class="callouts">
+     <div>
+      <b>
+       1 : N
+      </b>
+      <span>
+       One lookup code can be referenced by many accident records.
+      </span>
+     </div>
+     <div>
+      <b>
+       Generated key
+      </b>
+      <span>
+       Accident_ID is AUTO_INCREMENT and is not present in the CSV.
+      </span>
+     </div>
+     <div>
+      <b>
+       Nullable time
+      </b>
+      <span>
+       Time is nullable because the source includes 63 blank values.
+      </span>
+     </div>
+    </div>
+   </section>
+   <section class="soft">
+    <div class="wrap section">
+     <div class="sectionhead">
+      <div>
+       <div class="eyebrow">
+        RELATIONAL SCHEMA
+       </div>
+       <h2>
+        Tables &amp; key attributes
+       </h2>
+      </div>
+      <p>
+       One central Accident table and nine lookup tables implement the relational model.
+      </p>
+     </div>
+     <div class="tablewrap">
+      <table>
+       <thead>
+        <tr>
+         <th>
+          Table
+         </th>
+         <th>
+          Primary key
+         </th>
+         <th>
+          Relationship / role
+         </th>
+        </tr>
+       </thead>
+       <tbody>
+        <tr>
+         <td>
+          Accident
+         </td>
+         <td>
+          Accident_ID
+         </td>
+         <td>
+          Accident facts; 10 FKs (Road_Class referenced twice).
+         </td>
+        </tr>
+        <tr>
+         <td>
+          Accident_Severity_Lookup
+         </td>
+         <td>
+          Severity_Code
+         </td>
+         <td>
+          Referenced by Accident_Severity
+         </td>
+        </tr>
+        <tr>
+         <td>
+          Road_Class
+         </td>
+         <td>
+          Road_Class_Code
+         </td>
+         <td>
+          Referenced by First_Road_Class and Second_Road_Class
+         </td>
+        </tr>
+        <tr>
+         <td>
+          Road_Type_Lookup
+         </td>
+         <td>
+          Road_Type_Code
+         </td>
+         <td>
+          Referenced by Road_Type
+         </td>
+        </tr>
+        <tr>
+         <td>
+          Light_Conditions_Lookup
+         </td>
+         <td>
+          Light_Code
+         </td>
+         <td>
+          Referenced by Light_Conditions
+         </td>
+        </tr>
+        <tr>
+         <td>
+          Weather_Conditions_Lookup
+         </td>
+         <td>
+          Weather_Code
+         </td>
+         <td>
+          Referenced by Weather_Conditions
+         </td>
+        </tr>
+        <tr>
+         <td>
+          Road_Surface_Lookup
+         </td>
+         <td>
+          Surface_Code
+         </td>
+         <td>
+          Referenced by Road_Surface_Conditions
+         </td>
+        </tr>
+        <tr>
+         <td>
+          Special_Conditions_Lookup
+         </td>
+         <td>
+          Special_Code
+         </td>
+         <td>
+          Referenced by Special_Conditions_at_Site
+         </td>
+        </tr>
+        <tr>
+         <td>
+          Carriageway_Hazards_Lookup
+         </td>
+         <td>
+          Hazard_Code
+         </td>
+         <td>
+          Referenced by Carriageway_Hazards
+         </td>
+        </tr>
+        <tr>
+         <td>
+          Urban_Rural_Lookup
+         </td>
+         <td>
+          Area_Code
+         </td>
+         <td>
+          Referenced by Urban_or_Rural_Area
+         </td>
+        </tr>
+       </tbody>
+      </table>
+     </div>
+     <div class="pills">
+      <span>
+       <b>
+        PRIMARY KEY
+       </b>
+       Unique row identifier
+      </span>
+      <span>
+       <b>
+        FOREIGN KEY
+       </b>
+       Valid lookup reference
+      </span>
+      <span>
+       <b>
+        NOT NULL
+       </b>
+       Required values
+      </span>
+      <span>
+       <b>
+        CHECK
+       </b>
+       Positive counts
+      </span>
+     </div>
+     <p class="note">
+      The supplied schema.sql includes PRIMARY KEY, FOREIGN KEY, NOT NULL and CHECK constraints. It does not contain separate UNIQUE or explicit DEFAULT clauses. Time is nullable.
+     </p>
+    </div>
+   </section>
+   <section class="wrap section">
+    <div class="sectionhead">
+     <div>
+      <div class="eyebrow">
+       ACCIDENT RELATION
+      </div>
+      <h2>
+       Central table attributes
+      </h2>
+     </div>
+     <p>
+      Accident_ID is a generated surrogate primary key. The CSV supplies 14 input columns; MySQL generates Accident_ID during insertion.
+     </p>
+    </div>
+    <div class="tablewrap">
+     <table>
+      <thead>
+       <tr>
+        <th>
+         Attribute
+        </th>
+        <th>
+         Key / rule
+        </th>
+        <th>
+         Purpose
+        </th>
+       </tr>
+      </thead>
+      <tbody>
+       <tr>
+        <td>
+         Accident_ID
+        </td>
+        <td>
+         PK &middot; AUTO_INCREMENT
+        </td>
+        <td>
+         Generated unique accident-record identifier
+        </td>
+       </tr>
+       <tr>
+        <td>
+         Accident_Severity
+        </td>
+        <td>
+         FK &rarr; Severity_Code &middot; NOT NULL
+        </td>
+        <td>
+         Severity category code
+        </td>
+       </tr>
+       <tr>
+        <td>
+         Number_of_Vehicles
+        </td>
+        <td>
+         NOT NULL &middot; CHECK (&gt; 0)
+        </td>
+        <td>
+         Vehicles involved in the record
+        </td>
+       </tr>
+       <tr>
+        <td>
+         Number_of_Casualties
+        </td>
+        <td>
+         NOT NULL &middot; CHECK (&gt; 0)
+        </td>
+        <td>
+         Casualties recorded
+        </td>
+       </tr>
+       <tr>
+        <td>
+         Time
+        </td>
+        <td>
+         NULL allowed
+        </td>
+        <td>
+         Accident time; blank source values remain NULL
+        </td>
+       </tr>
+       <tr>
+        <td>
+         First_Road_Class
+        </td>
+        <td>
+         FK &rarr; Road_Class_Code &middot; NOT NULL
+        </td>
+        <td>
+         First road-class code
+        </td>
+       </tr>
+       <tr>
+        <td>
+         Road_Type
+        </td>
+        <td>
+         FK &rarr; Road_Type_Code &middot; NOT NULL
+        </td>
+        <td>
+         Road-type code
+        </td>
+       </tr>
+       <tr>
+        <td>
+         Speed_Limit
+        </td>
+        <td>
+         NOT NULL
+        </td>
+        <td>
+         Recorded speed limit
+        </td>
+       </tr>
+       <tr>
+        <td>
+         Second_Road_Class
+        </td>
+        <td>
+         FK &rarr; Road_Class_Code &middot; NOT NULL
+        </td>
+        <td>
+         Second road-class code
+        </td>
+       </tr>
+       <tr>
+        <td>
+         Light_Conditions
+        </td>
+        <td>
+         FK &rarr; Light_Code &middot; NOT NULL
+        </td>
+        <td>
+         Light-condition code
+        </td>
+       </tr>
+       <tr>
+        <td>
+         Weather_Conditions
+        </td>
+        <td>
+         FK &rarr; Weather_Code &middot; NOT NULL
+        </td>
+        <td>
+         Weather-condition code
+        </td>
+       </tr>
+       <tr>
+        <td>
+         Road_Surface_Conditions
+        </td>
+        <td>
+         FK &rarr; Surface_Code &middot; NOT NULL
+        </td>
+        <td>
+         Road-surface code
+        </td>
+       </tr>
+       <tr>
+        <td>
+         Special_Conditions_at_Site
+        </td>
+        <td>
+         FK &rarr; Special_Code &middot; NOT NULL
+        </td>
+        <td>
+         Special-condition code
+        </td>
+       </tr>
+       <tr>
+        <td>
+         Carriageway_Hazards
+        </td>
+        <td>
+         FK &rarr; Hazard_Code &middot; NOT NULL
+        </td>
+        <td>
+         Carriageway-hazard code
+        </td>
+       </tr>
+       <tr>
+        <td>
+         Urban_or_Rural_Area
+        </td>
+        <td>
+         FK &rarr; Area_Code &middot; NOT NULL
+        </td>
+        <td>
+         Area category code
+        </td>
+       </tr>
+      </tbody>
+     </table>
+    </div>
+    <div class="warning">
+     <b>
+      Relationship detail
+     </b>
+     <p>
+      There are 10 foreign-key constraints in ACCIDENT because ROAD_CLASS_LOOKUP is referenced twice: once by First_Road_Class and once by Second_Road_Class. Each accident must reference one code for each required FK; a lookup code may be unused.
+     </p>
+    </div>
+   </section>
+   <section class="soft">
+    <div class="wrap section">
+     <div class="sectionhead">
+      <div>
+       <div class="eyebrow">
+        NORMALIZATION &amp; INTEGRITY
+       </div>
+       <h2>
+        How the database is organized
+       </h2>
+      </div>
+      <p>
+       The DBMS report describes a normalized relational design that separates accident facts from reusable code lists.
+      </p>
+     </div>
+     <div class="workflow">
+      <article>
+       <small>
+        1NF
+       </small>
+       <h3>
+        Atomic values
+       </h3>
+       <p>
+        Each attribute stores one value; there are no repeating groups. Time is a single TIME value or NULL.
+       </p>
+      </article>
+      <article>
+       <small>
+        2NF
+       </small>
+       <h3>
+        No partial dependency
+       </h3>
+       <p>
+        Accident_ID is a single-column key, so partial dependency on a composite key cannot occur.
+       </p>
+      </article>
+      <article>
+       <small>
+        3NF / BCNF
+       </small>
+       <h3>
+        Lookup separation
+       </h3>
+       <p>
+        Category codes are stored in separate lookup tables. Under the identified dependencies, the design also satisfies BCNF, assuming no additional business dependencies.
+       </p>
+      </article>
+     </div>
+     <p class="note">
+      The supplied schema implements PRIMARY KEY, FOREIGN KEY, NOT NULL and CHECK constraints. It does not claim a separate UNIQUE clause or explicit DEFAULT clause. Lookup tables contain codes only; human-readable descriptions should be added only from an authoritative codebook.
+     </p>
+    </div>
+   </section>
+   <section class="wrap section">
+    <div class="sectionhead">
+     <div>
+      <div class="eyebrow">
+       SAMPLE RECORDS
+      </div>
+      <h2>
+       Preview the accident data
+      </h2>
+     </div>
+     <p>
+      Search the sample table by severity, road type, time or any visible field. The search filters rows instantly.
+     </p>
+    </div>
+    <div class="toolbar">
+     <input aria-label="Search sample data" id="sampleSearch" placeholder="Search sample rows&hellip;" type="search"/>
+     <span>
+      8 sample records
+     </span>
+    </div>
+    <div class="tablewrap">
+     <table id="sampleTable">
+      <thead>
+       <tr>
+        <th>
+         Accident_Severity
+        </th>
+        <th>
+         Number_of_Vehicles
+        </th>
+        <th>
+         Number_of_Casualties
+        </th>
+        <th>
+         Time
+        </th>
+        <th>
+         1st_Road_Class
+        </th>
+        <th>
+         Road_Type
+        </th>
+        <th>
+         Speed_limit
+        </th>
+       </tr>
+      </thead>
+      <tbody>
+       <tr>
+        <td>
+         3
+        </td>
+        <td>
+         2
+        </td>
+        <td>
+         3
+        </td>
+        <td>
+         17:50
+        </td>
+        <td>
+         3
+        </td>
+        <td>
+         1
+        </td>
+        <td>
+         30
+        </td>
+       </tr>
+       <tr>
+        <td>
+         3
+        </td>
+        <td>
+         2
+        </td>
+        <td>
+         1
+        </td>
+        <td>
+         21:45
+        </td>
+        <td>
+         3
+        </td>
+        <td>
+         2
+        </td>
+        <td>
+         30
+        </td>
+       </tr>
+       <tr>
+        <td>
+         3
+        </td>
+        <td>
+         2
+        </td>
+        <td>
+         1
+        </td>
+        <td>
+         1:50
+        </td>
+        <td>
+         4
+        </td>
+        <td>
+         6
+        </td>
+        <td>
+         30
+        </td>
+       </tr>
+       <tr>
+        <td>
+         2
+        </td>
+        <td>
+         1
+        </td>
+        <td>
+         1
+        </td>
+        <td>
+         1:20
+        </td>
+        <td>
+         4
+        </td>
+        <td>
+         6
+        </td>
+        <td>
+         20
+        </td>
+       </tr>
+       <tr>
+        <td>
+         3
+        </td>
+        <td>
+         2
+        </td>
+        <td>
+         2
+        </td>
+        <td>
+         0:40
+        </td>
+        <td>
+         3
+        </td>
+        <td>
+         6
+        </td>
+        <td>
+         30
+        </td>
+       </tr>
+       <tr>
+        <td>
+         3
+        </td>
+        <td>
+         2
+        </td>
+        <td>
+         3
+        </td>
+        <td>
+         2:45
+        </td>
+        <td>
+         5
+        </td>
+        <td>
+         3
+        </td>
+        <td>
+         30
+        </td>
+       </tr>
+       <tr>
+        <td>
+         3
+        </td>
+        <td>
+         1
+        </td>
+        <td>
+         1
+        </td>
+        <td>
+         1:35
+        </td>
+        <td>
+         3
+        </td>
+        <td>
+         6
+        </td>
+        <td>
+         30
+        </td>
+       </tr>
+       <tr>
+        <td>
+         3
+        </td>
+        <td>
+         3
+        </td>
+        <td>
+         5
+        </td>
+        <td>
+         2:10
+        </td>
+        <td>
+         6
+        </td>
+        <td>
+         6
+        </td>
+        <td>
+         20
+        </td>
+       </tr>
+      </tbody>
+     </table>
+    </div>
+    <p class="note">
+     Sample rows are from final_dataset.csv. The complete DBMS dataset contains 117,536 rows &times; 14 columns.
+    </p>
+   </section>
+   <section class="soft">
+    <div class="wrap section">
+     <div class="sectionhead">
+      <div>
+       <div class="eyebrow">
+        SQL QUERY LAB
+       </div>
+       <h2>
+        Queries &amp; sample outputs
+       </h2>
+      </div>
+      <p>
+       Expand outputs and copy SQL to practise your viva demonstration.
+      </p>
+     </div>
+     <div class="queries">
+      <article class="query">
+       <div class="qtop">
+        <div>
+         <b class="qnum">
+          01
+         </b>
+         <h3>
+          Count all accident records
+         </h3>
+        </div>
+        <button class="copy" data-copy="SELECT COUNT(*) AS Total_Accidents FROM Accident;">
+         Copy SQL
+        </button>
+       </div>
+       <pre>SELECT COUNT(*) AS Total_Accidents FROM Accident;</pre>
+       <button class="toggle">
+        View sample output
+        <span>
+         &minus;
+        </span>
+       </button>
+       <div class="output">
+        Total_Accidents:
+        <b>
+         117,536
+        </b>
+       </div>
+      </article>
+      <article class="query">
+       <div class="qtop">
+        <div>
+         <b class="qnum">
+          02
+         </b>
+         <h3>
+          Accidents by severity
+         </h3>
+        </div>
+        <button class="copy" data-copy="SELECT Accident_Severity, COUNT(*) AS Total FROM Accident GROUP BY Accident_Severity ORDER BY Accident_Severity;">
+         Copy SQL
+        </button>
+       </div>
+       <pre>SELECT Accident_Severity, COUNT(*) AS Total FROM Accident GROUP BY Accident_Severity ORDER BY Accident_Severity;</pre>
+       <button class="toggle">
+        View sample output
+        <span>
+         &minus;
+        </span>
+       </button>
+       <div class="output">
+        <table class="mini">
+         <tr>
+          <th>
+           Severity
+          </th>
+          <th>
+           Total
+          </th>
+         </tr>
+         <tr>
+          <td>
+           1
+          </td>
+          <td>
+           1,658
+          </td>
+         </tr>
+         <tr>
+          <td>
+           2
+          </td>
+          <td>
+           23,422
+          </td>
+         </tr>
+         <tr>
+          <td>
+           3
+          </td>
+          <td>
+           92,456
+          </td>
+         </tr>
+        </table>
+       </div>
+      </article>
+      <article class="query">
+       <div class="qtop">
+        <div>
+         <b class="qnum">
+          03
+         </b>
+         <h3>
+          Accidents by speed limit
+         </h3>
+        </div>
+        <button class="copy" data-copy="SELECT Speed_limit, COUNT(*) AS Total FROM Accident GROUP BY Speed_limit ORDER BY Speed_limit;">
+         Copy SQL
+        </button>
+       </div>
+       <pre>SELECT Speed_limit, COUNT(*) AS Total FROM Accident GROUP BY Speed_limit ORDER BY Speed_limit;</pre>
+       <button class="toggle">
+        View sample output
+        <span>
+         &minus;
+        </span>
+       </button>
+       <div class="output">
+        <table class="mini">
+         <tr>
+          <th>
+           Speed limit
+          </th>
+          <th>
+           Total
+          </th>
+         </tr>
+         <tr>
+          <td>
+           -1
+          </td>
+          <td>
+           80
+          </td>
+         </tr>
+         <tr>
+          <td>
+           20
+          </td>
+          <td>
+           11,747
+          </td>
+         </tr>
+         <tr>
+          <td>
+           30
+          </td>
+          <td>
+           69,305
+          </td>
+         </tr>
+         <tr>
+          <td>
+           40
+          </td>
+          <td>
+           10,021
+          </td>
+         </tr>
+         <tr>
+          <td>
+           50
+          </td>
+          <td>
+           4,716
+          </td>
+         </tr>
+         <tr>
+          <td>
+           60
+          </td>
+          <td>
+           14,514
+          </td>
+         </tr>
+         <tr>
+          <td>
+           70
+          </td>
+          <td>
+           7,153
+          </td>
+         </tr>
+        </table>
+       </div>
+      </article>
+      <article class="query">
+       <div class="qtop">
+        <div>
+         <b class="qnum">
+          04
+         </b>
+         <h3>
+          Average vehicles and casualties
+         </h3>
+        </div>
+        <button class="copy" data-copy="SELECT AVG(Number_of_Vehicles) AS Avg_Vehicles, AVG(Number_of_Casualties) AS Avg_Casualties FROM Accident;">
+         Copy SQL
+        </button>
+       </div>
+       <pre>SELECT AVG(Number_of_Vehicles) AS Avg_Vehicles, AVG(Number_of_Casualties) AS Avg_Casualties FROM Accident;</pre>
+       <button class="toggle">
+        View sample output
+        <span>
+         &minus;
+        </span>
+       </button>
+       <div class="output">
+        Avg_Vehicles:
+        <b>
+         1.84
+        </b>
+        <br/>
+        Avg_Casualties:
+        <b>
+         1.30
+        </b>
+       </div>
+      </article>
+      <article class="query">
+       <div class="qtop">
+        <div>
+         <b class="qnum">
+          05
+         </b>
+         <h3>
+          Records with missing time
+         </h3>
+        </div>
+        <button class="copy" data-copy="SELECT COUNT(*) AS Missing_Time FROM Accident WHERE Time IS NULL;">
+         Copy SQL
+        </button>
+       </div>
+       <pre>SELECT COUNT(*) AS Missing_Time FROM Accident WHERE Time IS NULL;</pre>
+       <button class="toggle">
+        View sample output
+        <span>
+         &minus;
+        </span>
+       </button>
+       <div class="output">
+        Missing_Time:
+        <b>
+         63
+        </b>
+       </div>
+      </article>
+      <article class="query">
+       <div class="qtop">
+        <div>
+         <b class="qnum">
+          06
+         </b>
+         <h3>
+          Accidents by road type
+         </h3>
+        </div>
+        <button class="copy" data-copy="SELECT Road_Type, COUNT(*) AS Total FROM Accident GROUP BY Road_Type ORDER BY Road_Type;">
+         Copy SQL
+        </button>
+       </div>
+       <pre>SELECT Road_Type, COUNT(*) AS Total FROM Accident GROUP BY Road_Type ORDER BY Road_Type;</pre>
+       <button class="toggle">
+        View sample output
+        <span>
+         &minus;
+        </span>
+       </button>
+       <div class="output">
+        <table class="mini">
+         <tr>
+          <th>
+           Road type
+          </th>
+          <th>
+           Total
+          </th>
+         </tr>
+         <tr>
+          <td>
+           1
+          </td>
+          <td>
+           6,880
+          </td>
+         </tr>
+         <tr>
+          <td>
+           2
+          </td>
+          <td>
+           2,664
+          </td>
+         </tr>
+         <tr>
+          <td>
+           3
+          </td>
+          <td>
+           18,590
+          </td>
+         </tr>
+         <tr>
+          <td>
+           6
+          </td>
+          <td>
+           85,320
+          </td>
+         </tr>
+         <tr>
+          <td>
+           7
+          </td>
+          <td>
+           1,939
+          </td>
+         </tr>
+         <tr>
+          <td>
+           9
+          </td>
+          <td>
+           2,143
+          </td>
+         </tr>
+        </table>
+       </div>
+      </article>
+     </div>
+     <p class="note">
+      Outputs are computed from the uploaded CSV as expected-result previews. Re-run each query in MySQL after importing the full dataset to verify live results.
+     </p>
+    </div>
+   </section>
+  </main>
+  <footer>
+   <div class="wrap foot">
+    <div>
+     <a class="brand" href="index.html">
+      <span class="logo">
+       RS
+      </span>
+      <span>
+       Road
+       <span class="aqua">
+        Safety
+       </span>
+       <small>
+        ANALYTICS PROJECT
+       </small>
+      </span>
+     </a>
+     <p>
+      Turning road-safety data into clear, useful insights.
+     </p>
+    </div>
+    <div class="footlinks">
+     <a href="index.html">
+      Home
+     </a>
+     <a href="database.html">
+      Database
+     </a>
+     <a href="analysis.html">
+      Analysis
+     </a>
+     <a href="about.html">
+      Team
+     </a>
+    </div>
+    <small>
+     MIT Vishwaprayag University &middot; Academic Year 2026&ndash;2027
+    </small>
+   </div>
+  </footer>
+ </body>
+</html>

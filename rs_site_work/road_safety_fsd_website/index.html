@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <title>
+   Home | Road Safety Analytics
+  </title>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta content="#102c41" name="theme-color"/>
+  <meta content="Road Safety Analytics integrated DBMS and EDA project." name="description"/>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+  <!-- Tailwind CSS utility framework (CDN for this classroom project). -->
+  <script src="https://cdn.tailwindcss.com">
+  </script>
+  <link href="styles.css" rel="stylesheet"/>
+  <script defer="" src="script.js">
+  </script>
+ </head>
+ <body>
+  <header>
+   <nav class="wrap nav">
+    <a class="brand" href="index.html">
+     <span class="logo">
+      RS
+     </span>
+     <span>
+      Road
+      <span class="aqua">
+       Safety
+      </span>
+      <small>
+       ANALYTICS PROJECT
+      </small>
+     </span>
+    </a>
+    <button aria-controls="primary-navigation" aria-expanded="false" aria-label="Toggle navigation" class="hamb" type="button">
+     ☰
+    </button>
+    <div class="navlinks" id="primary-navigation">
+     <a href="index.html">
+      Home
+     </a>
+     <a href="database.html">
+      Database
+     </a>
+     <a href="analysis.html">
+      Analysis
+     </a>
+     <a href="about.html">
+      Team
+     </a>
+    </div>
+    <div class="navright">
+     <button aria-label="Toggle dark mode" aria-pressed="false" class="theme" type="button">
+      ◐
+     </button>
+     <a class="navbutton" href="database.html">
+      Explore project &nearrow;
+     </a>
+    </div>
+   </nav>
+  </header>
+  <main>
+   <section class="hero">
+    <div class="wrap hero-grid">
+     <div>
+      <div class="eyebrow">
+       DBMS &middot; EDA &middot; DATA VISUALIZATION
+      </div>
+      <h1>
+       <span>Safer roads</span>
+       <span class="hero-accent">start with data.</span>
+      </h1>
+      <p class="lead">
+       An integrated road-safety analytics project exploring accident patterns and presenting the database behind the data in one clear, interactive experience.
+      </p>
+      <div class="actions">
+       <a class="btn primary" href="analysis.html">
+        Explore insights &rarr;
+       </a>
+       <a class="btn ghost" href="database.html">
+        View database design
+       </a>
+      </div>
+      <div class="meta">
+       <span>
+        01 Relational database
+       </span>
+       <span>
+        02 Exploratory analysis
+       </span>
+       <span>
+        03 Interactive website
+       </span>
+      </div>
+     </div>
+     <div class="hero-art">
+      <div class="orbit">
+      </div>
+      <div class="dashcard">
+       <small>
+        ROAD SAFETY OVERVIEW
+       </small>
+       <strong>
+        117,536
+       </strong>
+       <label>
+        DBMS accident records
+       </label>
+       <div class="bars">
+        <i style="height:32%">
+        </i>
+        <i style="height:48%">
+        </i>
+        <i style="height:40%">
+        </i>
+        <i style="height:68%">
+        </i>
+        <i style="height:58%">
+        </i>
+        <i style="height:84%">
+        </i>
+        <i style="height:72%">
+        </i>
+        <i style="height:100%">
+        </i>
+        <i style="height:78%">
+        </i>
+        <i style="height:92%">
+        </i>
+       </div>
+       <small>
+        DATA-DRIVEN EXPLORATION
+       </small>
+      </div>
+      <div class="float f1">
+       <b>
+        0.975
+       </b>
+       <small>
+        Accident&ndash;death correlation
+       </small>
+      </div>
+      <div class="float f2">
+       <b>
+        5 datasets
+       </b>
+       <small>
+        EDA dimensions explored
+       </small>
+      </div>
+     </div>
+    </div>
+   </section>
+   <section class="stats">
+    <div class="wrap statgrid">
+     <div>
+      <b>
+       117,536
+      </b>
+      <span>
+       DBMS records
+      </span>
+     </div>
+     <div>
+      <b>
+       14
+      </b>
+      <span>
+       DBMS attributes
+      </span>
+     </div>
+     <div>
+      <b>
+       10
+      </b>
+      <span>
+       Relational tables
+      </span>
+     </div>
+     <div>
+      <b>
+       5
+      </b>
+      <span>
+       EDA datasets
+      </span>
+     </div>
+    </div>
+   </section>
+   <section class="wrap section">
+    <div class="sectionhead">
+     <div>
+      <div class="eyebrow">
+       THE PROJECT
+      </div>
+      <h2>
+       Understanding the road-safety challenge
+      </h2>
+     </div>
+     <p>
+      Road accidents affect lives and communities. This project uses structured data and visual analysis to make patterns easier to explore and communicate.
+     </p>
+    </div>
+    <div class="cards">
+     <article>
+      <span>
+       01 / DATABASE
+      </span>
+      <h3>
+       Structured data
+      </h3>
+      <p>
+       A MySQL relational design separates accident records from reusable code lists and applies keys and integrity constraints.
+      </p>
+      <a href="database.html">
+       Explore database &rarr;
+      </a>
+     </article>
+     <article class="darkcard">
+      <span>
+       02 / ANALYSIS
+      </span>
+      <h3>
+       Patterns &amp; insights
+      </h3>
+      <p>
+       Five datasets covering states, causes, road types, time slots and vehicle categories are explored through charts and statistics.
+      </p>
+      <a href="analysis.html">
+       Explore analysis &rarr;
+      </a>
+     </article>
+     <article>
+      <span>
+       03 / PRESENTATION
+      </span>
+      <h3>
+       One project website
+      </h3>
+      <p>
+       Home, Database and Analysis pages bring the work together for visitors, without opening separate files.
+      </p>
+      <a href="about.html">
+       Meet the team &rarr;
+      </a>
+     </article>
+    </div>
+   </section>
+   <section class="band">
+    <div class="wrap bandgrid">
+     <h2>
+      Making complex accident data easier to understand.
+     </h2>
+     <p>
+      Road-accident information is spread across multiple dimensions. We examine time, geography, reported causes, road categories and vehicle involvement, while using a relational database to organize accident-level records.
+     </p>
+    </div>
+   </section>
+   <section class="wrap section teamline">
+    <div>
+     <div class="eyebrow">
+      PROJECT TEAM
+     </div>
+     <h2>
+      Built by our team
+     </h2>
+     <p>
+      MIT Vishwaprayag University, Solapur &middot; B.Tech Semester 3
+     </p>
+    </div>
+    <div class="names">
+     <b>
+      AD
+     </b>
+     <span>
+      Areeba Dafedar
+      <small>
+       SCFU425015
+      </small>
+     </span>
+     <b>
+      PD
+     </b>
+     <span>
+      Parineeta Dhavad
+      <small>
+       SCFU425017
+      </small>
+     </span>
+    </div>
+   </section>
+  </main>
+  <footer>
+   <div class="wrap foot">
+    <div>
+     <a class="brand" href="index.html">
+      <span class="logo">
+       RS
+      </span>
+      <span>
+       Road
+       <span class="aqua">
+        Safety
+       </span>
+       <small>
+        ANALYTICS PROJECT
+       </small>
+      </span>
+     </a>
+     <p>
+      Turning road-safety data into clear, useful insights.
+     </p>
+    </div>
+    <div class="footlinks">
+     <a href="index.html">
+      Home
+     </a>
+     <a href="database.html">
+      Database
+     </a>
+     <a href="analysis.html">
+      Analysis
+     </a>
+     <a href="about.html">
+      Team
+     </a>
+    </div>
+    <small>
+     MIT Vishwaprayag University &middot; Academic Year 2026&ndash;2027
+    </small>
+   </div>
+  </footer>
+ </body>
+</html>
