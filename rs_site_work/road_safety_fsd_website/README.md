@@ -42,12 +42,7 @@ You can also open `index.html` directly in a browser, but Live Server is recomme
 - The ER diagram shown on the Database page is the supplied Chen-notation image.
 - Lookup tables contain codes only in the documented schema. Do not invent descriptions for code values without the official codebook.
 
-## Before submission
-- Confirm each member's actual contribution in `about.html`; do not claim work that the member did not complete.
-- Add your public GitHub repository URL and deployed GitHub Pages URL to this README.
-- Commit work regularly from each team member with clear commit messages.
-- Deploy using GitHub Pages: repository **Settings → Pages → Deploy from a branch → main → /(root)**.
-- Capture screenshots of Home, Database and Analysis for the FSD submission document.
+
 
 ## Team
 - Areeba Dafedar — SCFU425015
